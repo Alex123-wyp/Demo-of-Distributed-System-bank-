@@ -1,0 +1,13 @@
+
+
+build:
+  version: "2.0"
+
+loans:
+  message: "Welcome to My loans related QA APIs"
+  contactDetails:
+    name: "Yupeng Wang - QA Lead"
+    email: "wypgreat@icloud.com"
+
+  onCallSupport:
+    -(353)870616242

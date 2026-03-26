@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+  config:
+    import:
+      - "application_qa.yml"
+      - "application_prod.yml"
+  profiles:
+    active:
+      - "qa"
+
+build:
+  version: "3.0"
+
+accounts:
+  message: "Welcome to my Project!"
+  contactDetails:
+    name: "Yupeng Wang"
+    email: "wypgreat@icloud.com"
+
+  onCallSupport:
+    -(353)870616242

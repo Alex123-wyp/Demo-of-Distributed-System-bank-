@@ -1,0 +1,65 @@
+server:
+  port: 8090
+spring:
+  datasource:
+    url: jdbc:h2:mem:loansdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  cloud:
+    kubernetes:
+      discovery:
+        all-namespaces: true
+
+  profiles:
+    active: "prod"
+
+  application:
+    name: "loans"
+
+  config:
+    import: "optional:configserver:http://localhost:8071/"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    shutdown:
+      enabled: true
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+  health:
+    liveness-state:
+      enabled: true
+    readiness-state:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+info:
+  name: "loans"
+  description: "Eazy Bytes Loans Application"
+  version: "1.0.0"
+
+logging:
+  level:
+    com:
+      eazybytes:
+        loans: DEBUG   #Please print all of logger as long as it is debug in the package
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"

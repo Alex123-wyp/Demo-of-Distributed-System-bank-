@@ -1,0 +1,13 @@
+
+
+build:
+  version: "1.0"
+
+cards:
+  message: "Welcome to My cards related prod APIs"
+  contactDetails:
+    name: "Yupeng Wang - Product Owner"
+    email: "wypgreat@icloud.com"
+
+  onCallSupport:
+    -(353)870616242

@@ -1,0 +1,10 @@
+server:
+  port: 9010
+
+  config:
+    import:
+      - "application_qa.yml"
+      - "application_prod.yml"
+  profiles:
+    active:
+      - "qa"

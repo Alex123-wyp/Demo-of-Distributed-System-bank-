@@ -1,0 +1,14 @@
+
+
+
+build:
+  version: "2.0"
+
+cards:
+  message: "Welcome to My cards related QA APIs"
+  contactDetails:
+    name: "Yupeng Wang - QA Lead"
+    email: "wypgreat@icloud.com"
+
+  onCallSupport:
+    -(353)870616242

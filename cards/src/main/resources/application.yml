@@ -1,0 +1,69 @@
+server:
+  port: 9000
+spring:
+  datasource:
+    url: jdbc:h2:mem:cardsdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  application:
+    name: "cards"
+
+  profiles:
+    active: "prod"
+
+  config:
+    import: "optional:configserver:http://localhost:8071/"
+
+  cloud:
+    kubernetes:
+      discovery:
+        all-namespaces: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    shutdown:
+      enabled: true
+    health:
+      probes:
+        enabled: true
+  info:
+    env:
+      enabled: true
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+
+info:
+  app:
+    name: "cards"
+  description: "Eazy Bank Cards Application"
+  version: "1.0.0"
+
+
+logging:
+  level:
+    com:
+      eazybytes:
+        cards: DEBUG   #Please print all of logger as long as it is debug in the package
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"

@@ -1,0 +1,13 @@
+global:
+  configMapName: eazybankdev-configmap
+  activeProfile: default
+  configServerURL: configserver:http://configserver:8071/
+  discoveryServerURL: http://spring-cloud-kubernetes-discoveryserver:8073/
+  keyCloakURL: http://keycloak.default.svc.cluster.local:7080/realms/master/protocol/openid-connect/certs
+  openTelemetryJavaAgent: "-javaagent:/app/libs/opentelemetry-javaagent-2.22.0.jar"
+  otelExporterEndPoint: http://tempo.default.svc.cluster.local:4318
+  otelMetricsExporter: none
+  otelLogsExporter: none
+  kafkaBrokerURL: kafka-controller-0.kafka-controller-headless.default.svc.cluster.local:9092
+
+  

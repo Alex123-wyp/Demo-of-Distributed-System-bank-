@@ -1,0 +1,15 @@
+
+
+build:
+  version: "1.0"
+
+loans:
+  message: "Welcome to My loans related prod APIs"
+  contactDetails:
+    name: "Yupeng Wang - Product Owner"
+    email: "wypgreat@icloud.com"
+
+  onCallSupport:
+    -(353)870616242
+
+

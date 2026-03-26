@@ -1,0 +1,74 @@
+
+spring:
+  application:
+    name: "gatewayserver"
+  config:
+    import: "optional:configserver:http://localhost:8071/"   #confiserver is like indication to accounts microservice or any other spring boot application that it is going to connect with configserver
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 10000
+        response-timeout: 20s
+
+    kubernetes:
+      discovery:
+        enabled: true
+        all-namespaces: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: "http://localhost:7080/realms/master/protocol/openid-connect/certs"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    gateway:
+      enabled: true
+
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+  info:
+    env:
+      enabled: true
+
+logging:
+  level:
+    com:
+      eazybytes:
+        gatewayserver: DEBUG   #Please print all of logger as long as it is debug in the package
+  pattern:
+    level: "%5p [${spring.application.name},%X{trace_id},%X{span_id}]"
+
+
+
+info:
+  app:
+    name: "gatewayserver"
+  description: "Eazy Bank Gateway Server Application"
+  version: "1.0.0"
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10  #Monitor 10 requests
+        permitted-number-of-calls-in-half-open-state: 2
+        failure-rate-threshold: 50  #if at lease 50% of request has failed, circuit breaker pattern can move to the open state from closed state
+        wait-duration-in-open-state: 10000 #It is going to wait 10 seconds when it is going to move to the half open state and allow the traffic
+
+
+
+
+
+
+
+
+
+
