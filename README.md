@@ -166,7 +166,7 @@ Together, these components make it possible to answer operational questions such
 ## Project Structure
 
 ```text
-section_17/
+eazy-bank/
 ├── accounts/         # Accounts domain service
 ├── cards/            # Cards domain service
 ├── configserver/     # Centralized config service
